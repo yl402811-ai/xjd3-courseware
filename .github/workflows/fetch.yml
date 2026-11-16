@@ -29,6 +29,14 @@ jobs:
           curl -fsSL -o docs/lesson-14.md https://aka.doubaocdn.com/s/fzspOZ4J2T
           curl -fsSL -o docs/lesson-15.md https://aka.doubaocdn.com/s/oeh7gq31Zi
           wc -c docs/*.md
+      - name: build combined file
+        run: |
+          printf '%s\n\n' '# 《新经典韩国语精读教程3》第 1–15 课课件全文（923 页合订本）' '' '每课正文以「第 N 课 · 第 M 页」分页标记，M 即该课课件页码。' > docs/ALL-lessons.md
+          for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15; do
+            printf '\n\n---\n\n' >> docs/ALL-lessons.md
+            cat docs/lesson-$i.md >> docs/ALL-lessons.md
+          done
+          wc -c docs/ALL-lessons.md
       - name: commit
         run: |
           git config user.name "courseware-bot"
